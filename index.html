@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Job Launchpad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --border: rgba(148,163,184,0.1);
+      --accent1: #38bdf8;
+      --accent2: #a78bfa;
+      --accent3: #fb7185;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #475569;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    /* Background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glow orbs */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 32px 96px;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 56px;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #a78bfa, #fb7185);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta span::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent1);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), transparent);
+      margin: 40px 0;
+      opacity: 0.3;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .section-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent1);
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.2);
+      border-radius: 6px;
+      padding: 2px 8px;
+      letter-spacing: 0.5px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    /* Data table */
+    .data-table {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .data-row {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-row:last-child { border-bottom: none; }
+
+    .data-row.header {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .data-cell {
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-right: 1px solid var(--border);
+    }
+
+    .data-cell:last-child { border-right: none; }
+
+    .data-row.header .data-cell {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .badge.yes {
+      background: rgba(52,211,153,0.1);
+      color: #34d399;
+      border: 1px solid rgba(52,211,153,0.2);
+    }
+
+    .badge.no {
+      background: rgba(148,163,184,0.08);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Info cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+
+    .card.highlight {
+      border-color: rgba(56,189,248,0.2);
+      background: rgba(56,189,248,0.04);
+    }
+
+    .card.warning {
+      border-color: rgba(251,191,36,0.2);
+      background: rgba(251,191,36,0.04);
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* List */
+    ul {
+      list-style: none;
+      margin: 12px 0;
+    }
+
+    ul li {
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 300;
+      padding: 6px 0 6px 20px;
+      position: relative;
+      border-bottom: 1px solid rgba(148,163,184,0.05);
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    }
+
+    /* Contact section */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box .label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-box .email {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    footer .footer-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .page-wrap { padding: 40px 20px 64px; }
+      .data-row { grid-template-columns: 1fr 1fr; }
+      .data-row .data-cell:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <header>
+      <div class="logo-row">
+        <span class="logo"></span>
+        <span class="logo-text">Job Launchpad</span>
+      </div>
+      <h1>Privacy Policy</h1>
+      <div class="meta">
+        <span>Effective: April 2, 2026</span>
+        <span>Last updated: April 2, 2026</span>
+        <span>Version 3.0</span>
+      </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2><span class="section-num">01</span> Overview</h2>
+      <p>Job Launchpad is a Chrome browser extension that lets users send selected text from any webpage to an AI chat service — such as ChatGPT, Gemini, Claude, Mistral, DeepSeek, or Qwen — with a single click.</p>
+      <p>This Privacy Policy explains what data we collect, why we collect it, how it is stored, and your rights over your data. We are committed to handling your data responsibly and transparently.</p>
+    </section>
+
+    <section>
+      <h2><span class="section-num">02</span> Data We Collect</h2>
+      <p>The following table describes what data is collected, why, and whether it is stored permanently.</p>
+
+      <div class="data-table">
+        <div class="data-row header">
+          <div class="data-cell">Data Type</div>
+          <div class="data-cell">Why We Collect It</div>
+          <div class="data-cell">Stored in Firestore</div>
+        </div>
+        <div class="data-row">
+          <div class="data-cell">Email address</div>
+          <div class="data-cell">Used for account creation and authentication via Firebase</div>
+          <div class="data-cell"><span class="badge yes">✓ Yes</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-cell">Query logs</div>
+          <div class="data-cell">Which AI service was used and when, to enforce daily usage limits set by the admin</div>
+          <div class="data-cell"><span class="badge yes">✓ Yes</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-cell">Selected text from webpages</div>
+          <div class="data-cell">Transmitted to the AI service tab chosen by the user — never stored by us</div>
+          <div class="data-cell"><span class="badge no">✗ No</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-cell">Page URL and title</div>
+          <div class="data-cell">Used temporarily to build the AI prompt if the user's template includes it — never stored by us</div>
+          <div class="data-cell"><span class="badge no">✗ No</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-cell">Attached files</div>
+          <div class="data-cell">Temporarily held in local browser storage to pass to the AI tab — cleared immediately after use</div>
+          <div class="data-cell"><span class="badge no">✗ No</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="section-num">03</span> How We Use Your Data</h2>
+      <ul>
+        <li>Your email address is used solely for authentication — to verify your identity and manage your access to the extension.</li>
+        <li>Query logs are used to enforce admin-configured daily usage limits and to display usage analytics to administrators.</li>
+        <li>Selected text and page information are used only to construct the AI prompt you requested. They are never stored, analyzed, or shared by us.</li>
+        <li>We do not use your data for advertising, profiling, or any purpose beyond operating the extension.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="section-num">04</span> Data Storage & Security</h2>
+      <p>All stored data (email addresses and query logs) is saved in Google Firebase Firestore, a cloud database operated by Google. Data is transmitted over HTTPS and stored using Firebase's built-in security.</p>
+      <div class="card highlight">
+        <div class="card-title">Firebase & Google</div>
+        <p style="margin:0; font-size:14px;">Your data is stored in Firebase Firestore, which is subject to Google's Privacy Policy. We do not operate our own servers. Access to Firestore is protected by Firebase Authentication and security rules that restrict each user to their own data only.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="section-num">05</span> Data Sharing</h2>
+      <p>We do not sell, rent, or share your personal data with any third parties for marketing or advertising purposes.</p>
+      <p>Your data may only be shared in the following limited circumstances:</p>
+      <ul>
+        <li>With Google Firebase, as the infrastructure that stores and manages authentication and usage data.</li>
+        <li>With administrators of your Job Launchpad instance, who can view usage statistics and manage access.</li>
+        <li>If required by law or to protect the security of the extension.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="section-num">06</span> Data Retention</h2>
+      <p>Your email address and account information are retained for as long as your account exists. Query logs are retained indefinitely unless manually deleted by an administrator.</p>
+      <div class="card warning">
+        <div class="card-title">Requesting Deletion</div>
+        <p style="margin:0; font-size:14px;">You may request deletion of your account and all associated data at any time by contacting us at the email address below. We will process your request within 30 days.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="section-num">07</span> Your Rights</h2>
+      <p>You have the right to:</p>
+      <ul>
+        <li>Access the data we hold about you</li>
+        <li>Request correction of inaccurate data</li>
+        <li>Request deletion of your account and all associated data</li>
+        <li>Withdraw consent at any time by stopping use of the extension</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="section-num">08</span> Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated date at the top. We encourage you to review this page periodically.</p>
+    </section>
+
+    <section>
+      <h2><span class="section-num">09</span> Contact</h2>
+      <p>If you have any questions, concerns, or data requests, please contact us at:</p>
+      <div class="contact-box">
+        <div>
+          <div class="label">Email</div>
+          <div class="email">contact.joblaunchpad@gmail.com</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-logo">Job Launchpad</span>
+      <span class="footer-note">© 2026 Job Launchpad. All rights reserved.</span>
+    </footer>
+
+  </div>
+</body>
+</html>
